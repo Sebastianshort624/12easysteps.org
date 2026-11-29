@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- GOALS_TEMPLATE_V1 -->
+<title>Goals | 12 Easy Steps</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1B3A6B;--blue2:#244E94;
+  --gold:#C9A84C;--gold2:#E8C97A;--gold3:#FBF0D0;
+  --lb1:#EBF4FD;--lb2:#D6EAFB;--border:#C8DCF0;
+  --white:#FFFFFF;--green:#1A6B3A;--green-bg:#D4F0E1;
+  --text:#1B3A6B;--text2:#4A6FA5;--text3:#7A99C2;
+  --shadow:rgba(27,58,107,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--lb1);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+nav{background:var(--blue);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 14px rgba(27,58,107,.22)}
+.nav-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.diamond{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),var(--gold2));clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);flex-shrink:0}
+.brand-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#fff}
+.nav-links{display:flex;gap:.3rem}
+.nav-link{color:rgba(255,255,255,.6);text-decoration:none;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.38rem .8rem;border-radius:4px;transition:all .2s}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.12)}
+.hero{background:var(--blue);padding:2.6rem 1.5rem 3.4rem;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--lb1);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-emoji{font-size:2.6rem;display:block;margin-bottom:.5rem;line-height:1}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;color:#fff;line-height:1.1}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:rgba(255,255,255,.7);font-size:.9rem;max-width:440px;margin:.5rem auto 0;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.2rem 3rem}
+.card{background:var(--white);border-radius:14px;border:1.5px solid var(--border);box-shadow:0 3px 14px var(--shadow);padding:1.3rem 1.4rem;margin-bottom:1.2rem}
+.map-card{padding:1rem;text-align:center}
+.map-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:700;color:var(--blue);margin:.2rem 0 .8rem}
+.map-img{width:100%;height:auto;display:block;border-radius:10px}
+.f-label{display:block;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin:0 0 .3rem}
+.f-field{margin-bottom:.95rem}
+.f-field input[type="date"],.f-field input[type="text"],.f-field input[type="number"],.f-field textarea,.f-field select{width:100%;padding:.6rem .7rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:.95rem;color:var(--text);background:#fff}
+.f-field textarea{min-height:64px;resize:vertical;line-height:1.5}
+.f-field input:focus,.f-field textarea:focus,.f-field select:focus{outline:none;border-color:var(--blue2)}
+.cat-row{display:flex;gap:.5rem}
+.cat-row select{flex:1}
+.cat-manage{display:flex;gap:.5rem;margin-top:.5rem}
+.cat-manage input{flex:1}
+.btn-sm{padding:.55rem .8rem;font-size:.68rem}
+.proc-row{display:flex;gap:.5rem}
+.proc-row .proc-amt{flex:0 0 30%}
+.proc-row .proc-unit{flex:1}
+.proc-row .proc-per{flex:0 0 30%}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.68rem 1.1rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s;border:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue2)}
+.btn-gold{background:var(--gold3);color:var(--gold);border:1.5px solid var(--gold2)}
+.btn-gold:hover{background:#f5e3ae}
+.btn-del{background:#FDECEC;color:#A33;border:1.5px solid #F0B9B9;font-size:.68rem;padding:.45rem .8rem}
+.btn-del:hover{background:#fadede}
+.btn-line{background:#fff;color:var(--text2);border:1.5px solid var(--border)}
+.btn-line:hover{border-color:var(--blue2);color:var(--blue)}
+.msg{font-size:.8rem;color:var(--green);font-weight:600;align-self:center}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);text-align:center;margin:1.6rem 0 1rem}
+.entry-text{white-space:pre-wrap;font-size:.92rem;line-height:1.6;color:var(--text);overflow-wrap:anywhere}
+.entry-foot{display:flex;justify-content:flex-end;margin-top:.8rem}
+.empty-note{text-align:center;color:var(--text2);font-size:.88rem;padding:.6rem 0}
+footer{background:var(--blue);padding:1.3rem 1.5rem;text-align:center;border-top:1px solid rgba(201,168,76,.15)}
+footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
+@media(max-width:480px){.nav-links{display:none}.btn{flex:1}.proc-row{flex-wrap:wrap}.proc-row .proc-amt,.proc-row .proc-per{flex:1 1 40%}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://12easysteps.org/" class="nav-brand">
+    <div class="diamond"></div>
+    <span class="brand-text">12 Easy Steps</span>
+  </a>
+  <div class="nav-links">
+    <a href="https://12easysteps.org/" class="nav-link">Home</a>
+    <a href="https://12easysteps.org/steps/" class="nav-link">Steps Workbook</a>
+    <a href="https://12easysteps.org/report/" class="nav-link">Report Card</a>
+    <a href="https://12easysteps.org/daily-readings/" class="nav-link">Daily Readings</a>
+    <a href="https://12easysteps.org/links/" class="nav-link">Links</a>
+    <a href="https://12easysteps.org/readings/" class="nav-link">Readings</a>
+    <a href="https://12easysteps.org/notes/" class="nav-link">Notes</a>
+    <a href="https://12easysteps.org/goals/" class="nav-link active">Goals</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-emoji">🎯</span>
+  <h1>Goals<br><span>Set It. Work It. Live It.</span></h1>
+  <p>Name the goal, set the date, and define the process — an amount, a unit, a rhythm. Goals save on this device.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card map-card">
+    <div class="map-title">My Life · My People · My Purpose</div>
+    <img class="map-img" src="/goals/body-map.webp" alt="A human body surrounded by the people and activities that matter: kids, family, extended family, friends, future planning, interpreting the past, executing the present, recovery.">
+  </div>
+
+  <div class="card">
+    <div class="f-field">
+      <label class="f-label" for="glCategory">Category</label>
+      <div class="cat-row">
+        <select id="glCategory"></select>
+      </div>
+      <div class="cat-manage">
+        <input type="text" id="glNewCat" placeholder="New category…">
+        <button class="btn btn-line btn-sm" onclick="glAddCategory()">＋ Add category</button>
+        <button class="btn btn-line btn-sm" onclick="glRemoveCategory()">✕ Remove selected</button>
+      </div>
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="glGoal">Goal</label>
+      <input type="text" id="glGoal" placeholder="The goal…">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="glDesc">Description</label>
+      <textarea id="glDesc" placeholder="What this goal means, and why it matters…"></textarea>
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="glTarget">Target Outcome</label>
+      <input type="text" id="glTarget" placeholder="Reach a certain outcome…">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="glByDate">By Date</label>
+      <input type="date" id="glByDate">
+    </div>
+    <div class="f-field">
+      <label class="f-label">The Process — amount × unit, per…</label>
+      <div class="proc-row">
+        <input type="number" class="proc-amt" id="glAmount" min="0" step="any" placeholder="Amount">
+        <input type="text" class="proc-unit" id="glUnit" list="glUnitList" placeholder="Unit (reps, minutes…)">
+        <datalist id="glUnitList">
+          <option value="reps"></option>
+          <option value="minutes"></option>
+          <option value="hours"></option>
+          <option value="pages"></option>
+          <option value="calls"></option>
+          <option value="dollars"></option>
+          <option value="times"></option>
+        </datalist>
+        <select class="proc-per" id="glPer">
+          <option value="day">per day</option>
+          <option value="week">per week</option>
+          <option value="month">per month</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-blue" onclick="glSave()">💾 Save goal</button>
+      <button class="btn btn-gold" onclick="glCopy()">📋 Copy template</button>
+      <span class="msg" id="glMsg"></span>
+    </div>
+  </div>
+
+  <div class="section-label">Saved Goals</div>
+  <div id="glList"></div>
+
+</div>
+
+<footer>
+  <p>12easysteps.org · Recovery Tools · One Day at a Time</p>
+</footer>
+
+<script>
+// GOALS_TEMPLATE_V1: goal template — category (adaptable dropdown) / goal / description /
+// target outcome / by date / the process (amount + unit per day|week|month).
+// Static site: goals and custom categories persist in this browser via localStorage (keys below).
+var GL_KEY = 'es12_goals_entries';
+var GL_CAT_KEY = 'es12_goals_categories';
+var GL_PRESETS = ['Body / Chest','Body / Abs','Body / General Fitness','Recovery','Family','Kids','Marriage','Friends','Finances','Work','Spiritual','Future Planning','Interpreting the Past','Executing the Present'];
+function glToday(){ var d = new Date(); var m = '' + (d.getMonth() + 1), dd = '' + d.getDate(); if (m.length < 2) m = '0' + m; if (dd.length < 2) dd = '0' + dd; return d.getFullYear() + '-' + m + '-' + dd; }
+function glEl(id){ return document.getElementById(id); }
+function glVal(id){ var el = glEl(id); return el ? String(el.value || '').trim() : ''; }
+function glLoad(){ try { var v = JSON.parse(localStorage.getItem(GL_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function glStore(arr){ try { localStorage.setItem(GL_KEY, JSON.stringify(arr)); } catch(e){} }
+function glLoadCats(){ try { var v = JSON.parse(localStorage.getItem(GL_CAT_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function glStoreCats(arr){ try { localStorage.setItem(GL_CAT_KEY, JSON.stringify(arr)); } catch(e){} }
+function glAllCats(){ return GL_PRESETS.concat(glLoadCats()); }
+function glRenderCats(selected){
+  var sel = glEl('glCategory'); if (!sel) return;
+  var cur = selected || sel.value;
+  sel.innerHTML = '';
+  glAllCats().forEach(function(c){
+    var o = document.createElement('option'); o.value = c; o.textContent = c;
+    sel.appendChild(o);
+  });
+  if (cur && glAllCats().indexOf(cur) >= 0) sel.value = cur;
+}
+function glAddCategory(){
+  var name = glVal('glNewCat');
+  if (!name){ glMsg('Type a category name first.'); return; }
+  if (glAllCats().indexOf(name) >= 0){ glMsg('That category already exists.'); return; }
+  var cats = glLoadCats(); cats.push(name); glStoreCats(cats);
+  var inp = glEl('glNewCat'); if (inp) inp.value = '';
+  glRenderCats(name);
+  glMsg('✔ Category added');
+}
+function glRemoveCategory(){
+  var sel = glEl('glCategory'); if (!sel) return;
+  var cur = sel.value;
+  if (GL_PRESETS.indexOf(cur) >= 0){ glMsg('Preset categories stay. Pick a custom one to remove.'); return; }
+  var cats = glLoadCats().filter(function(c){ return c !== cur; });
+  glStoreCats(cats);
+  glRenderCats('');
+  glMsg('✔ Category removed');
+}
+function glFormat(e){
+  var lines = [];
+  lines.push('\uD83C\uDFAF GOAL \u00B7 ' + (e.d || '____-__-__'));
+  lines.push('Category: ' + (e.c || ''));
+  lines.push('Goal: ' + (e.g || ''));
+  if (e.desc) lines.push('Description: ' + e.desc);
+  if (e.tgt || e.by) lines.push('Target: ' + (e.tgt || '') + (e.by ? ' by ' + e.by : ''));
+  if (e.amt || e.unit) lines.push('Process: ' + (e.amt || '') + (e.unit ? ' ' + e.unit : '') + ' per ' + (e.per || 'week'));
+  return lines.join('\n');
+}
+function glRender(){
+  var list = glEl('glList'); if (!list) return;
+  list.innerHTML = '';
+  var arr = glLoad();
+  if (!arr.length){
+    var empty = document.createElement('div');
+    empty.className = 'card empty-note';
+    empty.textContent = 'No goals yet. Set one above and tap Save goal.';
+    list.appendChild(empty);
+    return;
+  }
+  arr.forEach(function(e, i){
+    var card = document.createElement('div'); card.className = 'card';
+    var txt = document.createElement('div'); txt.className = 'entry-text'; txt.textContent = glFormat(e);
+    var foot = document.createElement('div'); foot.className = 'entry-foot';
+    var del = document.createElement('button'); del.className = 'btn btn-del'; del.textContent = '🗑 Delete';
+    del.onclick = function(){ glDelete(i); };
+    foot.appendChild(del);
+    card.appendChild(txt); card.appendChild(foot);
+    list.appendChild(card);
+  });
+}
+function glMsg(t){ var m = glEl('glMsg'); if (m) m.textContent = t; }
+function glSave(){
+  var e = { d: glToday(), c: glVal('glCategory'), g: glVal('glGoal'), desc: glVal('glDesc'), tgt: glVal('glTarget'), by: glVal('glByDate'), amt: glVal('glAmount'), unit: glVal('glUnit'), per: glVal('glPer') || 'week', t: Date.now() };
+  if (!e.g && !e.desc && !e.tgt){ glMsg('Write the goal first.'); return; }
+  var arr = glLoad(); arr.unshift(e); glStore(arr);
+  ['glGoal', 'glDesc', 'glTarget', 'glAmount', 'glUnit'].forEach(function(id){ var el = glEl(id); if (el) el.value = ''; });
+  var bd = glEl('glByDate'); if (bd) bd.value = '';
+  glRender(); glMsg('✔ Saved');
+}
+function glDelete(i){
+  var arr = glLoad();
+  if (i < 0 || i >= arr.length) return;
+  arr.splice(i, 1); glStore(arr);
+  glRender(); glMsg('✔ Deleted');
+}
+function glCopy(){
+  // blank template keeps every labeled line:
+  var t = '\uD83C\uDFAF GOAL \u00B7 ____-__-__\nCategory: \nGoal: \nDescription: \nTarget:  by \nProcess:   per ';
+  function done(){ glMsg('✔ Template copied'); }
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ glCopyFallback(t); done(); }); }
+  else { glCopyFallback(t); done(); }
+}
+function glCopyFallback(t){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+(function(){ glRenderCats(''); glRender(); })();
+</script>
+
+</body>
+</html>
