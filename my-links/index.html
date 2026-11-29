@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- LINKS_KEEPER_V1 -->
+<title>My Links | 12 Easy Steps</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1B3A6B;--blue2:#244E94;
+  --gold:#C9A84C;--gold2:#E8C97A;--gold3:#FBF0D0;
+  --lb1:#EBF4FD;--lb2:#D6EAFB;--border:#C8DCF0;
+  --white:#FFFFFF;--green:#1A6B3A;--green-bg:#D4F0E1;
+  --text:#1B3A6B;--text2:#4A6FA5;--text3:#7A99C2;
+  --shadow:rgba(27,58,107,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--lb1);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+nav{background:var(--blue);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 14px rgba(27,58,107,.22)}
+.nav-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.diamond{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),var(--gold2));clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);flex-shrink:0}
+.brand-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#fff}
+.nav-links{display:flex;gap:.3rem}
+.nav-link{color:rgba(255,255,255,.6);text-decoration:none;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.38rem .8rem;border-radius:4px;transition:all .2s}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.12)}
+.hero{background:var(--blue);padding:2.6rem 1.5rem 3.4rem;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--lb1);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-emoji{font-size:2.6rem;display:block;margin-bottom:.5rem;line-height:1}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;color:#fff;line-height:1.1}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:rgba(255,255,255,.7);font-size:.9rem;max-width:440px;margin:.5rem auto 0;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.2rem 3rem}
+.card{background:var(--white);border-radius:14px;border:1.5px solid var(--border);box-shadow:0 3px 14px var(--shadow);padding:1.3rem 1.4rem;margin-bottom:1.2rem}
+.f-label{display:block;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin:0 0 .3rem}
+.f-field{margin-bottom:.95rem}
+.f-field input[type="text"],.f-field input[type="url"],.f-field select{width:100%;padding:.6rem .7rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:.95rem;color:var(--text);background:#fff}
+.f-field input:focus,.f-field select:focus{outline:none;border-color:var(--blue2)}
+.cat-row{display:flex;gap:.5rem}
+.cat-row select{flex:1}
+.cat-manage{display:flex;gap:.5rem;margin-top:.5rem}
+.cat-manage input{flex:1}
+.btn-sm{padding:.55rem .8rem;font-size:.68rem}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.68rem 1.1rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s;border:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue2)}
+.btn-gold{background:var(--gold3);color:var(--gold);border:1.5px solid var(--gold2)}
+.btn-gold:hover{background:#f5e3ae}
+.btn-del{background:#FDECEC;color:#A33;border:1.5px solid #F0B9B9;font-size:.68rem;padding:.45rem .8rem}
+.btn-del:hover{background:#fadede}
+.btn-edit{background:var(--gold3);color:var(--gold);border:1.5px solid var(--gold2);font-size:.68rem;padding:.45rem .8rem}
+.btn-edit:hover{background:#f5e3ae}
+.btn-line{background:#fff;color:var(--text2);border:1.5px solid var(--border)}
+.btn-line:hover{border-color:var(--blue2);color:var(--blue)}
+.msg{font-size:.8rem;color:var(--green);font-weight:600;align-self:center}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);text-align:center;margin:1.6rem 0 1rem}
+.entry-text{white-space:pre-wrap;font-size:.92rem;line-height:1.6;color:var(--text);overflow-wrap:anywhere}
+.entry-link{display:block;margin-top:.45rem;font-size:.92rem;font-weight:600;color:var(--blue2);overflow-wrap:anywhere}
+.entry-foot{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.8rem}
+.empty-note{text-align:center;color:var(--text2);font-size:.88rem;padding:.6rem 0}
+footer{background:var(--blue);padding:1.3rem 1.5rem;text-align:center;border-top:1px solid rgba(201,168,76,.15)}
+footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
+@media(max-width:480px){.nav-links{display:none}.btn{flex:1}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://12easysteps.org/" class="nav-brand">
+    <div class="diamond"></div>
+    <span class="brand-text">12 Easy Steps</span>
+  </a>
+  <div class="nav-links">
+    <a href="https://12easysteps.org/" class="nav-link">Home</a>
+    <a href="https://12easysteps.org/steps/" class="nav-link">Steps Workbook</a>
+    <a href="https://12easysteps.org/report/" class="nav-link">Report Card</a>
+    <a href="https://12easysteps.org/daily-readings/" class="nav-link">Daily Readings</a>
+    <a href="https://12easysteps.org/links/" class="nav-link">Links</a>
+    <a href="https://12easysteps.org/readings/" class="nav-link">Readings</a>
+    <a href="https://12easysteps.org/notes/" class="nav-link">Notes</a>
+    <a href="https://12easysteps.org/goals/" class="nav-link">Goals</a>
+    <a href="https://12easysteps.org/my-links/" class="nav-link active">My Links</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-emoji">🔗</span>
+  <h1>My Links<br><span>Paste It. Label It. Keep It.</span></h1>
+  <p>Paste a link, give it a core word, a category, and an author. Links save on this device.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <div class="f-field">
+      <label class="f-label" for="lkUrl">Paste Link</label>
+      <input type="url" id="lkUrl" placeholder="https://…">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="lkCore">Core Word</label>
+      <input type="text" id="lkCore" placeholder="The word at the center of this link…">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="lkCategory">Category</label>
+      <div class="cat-row">
+        <select id="lkCategory"></select>
+      </div>
+      <div class="cat-manage">
+        <input type="text" id="lkNewCat" placeholder="New category…">
+        <button class="btn btn-line btn-sm" onclick="lkAddCategory()">＋ Add category</button>
+        <button class="btn btn-line btn-sm" onclick="lkRemoveCategory()">✕ Remove selected</button>
+      </div>
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="lkAuthor">Author</label>
+      <input type="text" id="lkAuthor" placeholder="Who made it / who sent it…">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-blue" id="lkSaveBtn" onclick="lkSave()">💾 Save link</button>
+      <button class="btn btn-gold" id="lkCancelBtn" onclick="lkCancelEdit()" style="display:none">✖ Cancel edit</button>
+      <button class="btn btn-gold" onclick="lkCopy()">📋 Copy template</button>
+      <span class="msg" id="lkMsg"></span>
+    </div>
+  </div>
+
+  <div class="section-label">Saved Links</div>
+  <div id="lkList"></div>
+
+</div>
+
+<footer>
+  <p>12easysteps.org · Recovery Tools · One Day at a Time</p>
+</footer>
+
+<script>
+// LINKS_KEEPER_V1: paste-a-link keeper — core word (single-line label) / category
+// (adaptable dropdown) / author, with the link itself rendered below the labels.
+// Static site: links and custom categories persist in this browser via localStorage.
+var LK_KEY = 'es12_links_entries';
+var LK_CAT_KEY = 'es12_links_categories';
+var LK_PRESETS = ['Recovery','Meetings','Speakers','Readings','Spiritual','Family','Kids','Work','Music','Videos','Articles','Other'];
+function lkToday(){ var d = new Date(); var m = '' + (d.getMonth() + 1), dd = '' + d.getDate(); if (m.length < 2) m = '0' + m; if (dd.length < 2) dd = '0' + dd; return d.getFullYear() + '-' + m + '-' + dd; }
+function lkEl(id){ return document.getElementById(id); }
+function lkVal(id){ var el = lkEl(id); return el ? String(el.value || '').trim() : ''; }
+function lkLoad(){ try { var v = JSON.parse(localStorage.getItem(LK_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function lkStore(arr){ try { localStorage.setItem(LK_KEY, JSON.stringify(arr)); } catch(e){} }
+function lkLoadCats(){ try { var v = JSON.parse(localStorage.getItem(LK_CAT_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function lkStoreCats(arr){ try { localStorage.setItem(LK_CAT_KEY, JSON.stringify(arr)); } catch(e){} }
+function lkAllCats(){ return LK_PRESETS.concat(lkLoadCats()); }
+function lkRenderCats(selected){
+  var sel = lkEl('lkCategory'); if (!sel) return;
+  var cur = selected || sel.value;
+  sel.innerHTML = '';
+  lkAllCats().forEach(function(c){
+    var o = document.createElement('option'); o.value = c; o.textContent = c;
+    sel.appendChild(o);
+  });
+  if (cur && lkAllCats().indexOf(cur) >= 0) sel.value = cur;
+}
+function lkAddCategory(){
+  var name = lkVal('lkNewCat');
+  if (!name){ lkMsg('Type a category name first.'); return; }
+  if (lkAllCats().indexOf(name) >= 0){ lkMsg('That category already exists.'); return; }
+  var cats = lkLoadCats(); cats.push(name); lkStoreCats(cats);
+  var inp = lkEl('lkNewCat'); if (inp) inp.value = '';
+  lkRenderCats(name);
+  lkMsg('✔ Category added');
+}
+function lkRemoveCategory(){
+  var sel = lkEl('lkCategory'); if (!sel) return;
+  var cur = sel.value;
+  if (LK_PRESETS.indexOf(cur) >= 0){ lkMsg('Preset categories stay. Pick a custom one to remove.'); return; }
+  var cats = lkLoadCats().filter(function(c){ return c !== cur; });
+  lkStoreCats(cats);
+  lkRenderCats('');
+  lkMsg('✔ Category removed');
+}
+function lkLabels(e){
+  var lines = [];
+  lines.push('\uD83D\uDD17 LINK \u00B7 ' + (e.d || '____-__-__'));
+  if (e.cw) lines.push('Core word: ' + e.cw);
+  lines.push('Category: ' + (e.c || ''));
+  if (e.a) lines.push('Author: ' + e.a);
+  return lines.join('\n');
+}
+function lkFormat(e){
+  // copy/share format: labels first, the link below them
+  return lkLabels(e) + '\n' + (e.u || '');
+}
+function lkRender(){
+  var list = lkEl('lkList'); if (!list) return;
+  list.innerHTML = '';
+  var arr = lkLoad();
+  if (!arr.length){
+    var empty = document.createElement('div');
+    empty.className = 'card empty-note';
+    empty.textContent = 'No links yet. Paste one above and tap Save link.';
+    list.appendChild(empty);
+    return;
+  }
+  arr.forEach(function(e, i){
+    var card = document.createElement('div'); card.className = 'card';
+    var txt = document.createElement('div'); txt.className = 'entry-text'; txt.textContent = lkLabels(e);
+    card.appendChild(txt);
+    if (e.u){
+      var a = document.createElement('a');
+      a.className = 'entry-link'; a.href = e.u; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = e.u;
+      card.appendChild(a);
+    }
+    var foot = document.createElement('div'); foot.className = 'entry-foot';
+    var ed = document.createElement('button'); ed.className = 'btn btn-edit'; ed.textContent = '✏️ Edit';
+    ed.onclick = function(){ lkEdit(i); };
+    var del = document.createElement('button'); del.className = 'btn btn-del'; del.textContent = '🗑 Delete';
+    del.onclick = function(){ lkDelete(i); };
+    foot.appendChild(ed); foot.appendChild(del);
+    card.appendChild(foot);
+    list.appendChild(card);
+  });
+}
+function lkMsg(t){ var m = lkEl('lkMsg'); if (m) m.textContent = t; }
+var lkEditIndex = -1;
+function lkSetForm(e){
+  lkRenderCats(e ? (e.c || '') : '');
+  var map = { lkUrl: 'u', lkCore: 'cw', lkAuthor: 'a' };
+  Object.keys(map).forEach(function(id){ var el = lkEl(id); if (el) el.value = e ? (e[map[id]] || '') : ''; });
+}
+function lkEditMode(on){
+  var sb = lkEl('lkSaveBtn'); if (sb) sb.textContent = on ? '💾 Update link' : '💾 Save link';
+  var cb = lkEl('lkCancelBtn'); if (cb) cb.style.display = on ? '' : 'none';
+}
+function lkEdit(i){
+  var arr = lkLoad();
+  if (i < 0 || i >= arr.length) return;
+  lkEditIndex = i;
+  lkSetForm(arr[i]);
+  lkEditMode(true);
+  lkMsg('Editing — change it above, then tap Update link.');
+  window.scrollTo(0, 0);
+}
+function lkCancelEdit(){
+  lkEditIndex = -1;
+  lkSetForm(null);
+  lkEditMode(false);
+  lkMsg('');
+}
+function lkSave(){
+  var e = { d: lkToday(), u: lkVal('lkUrl'), cw: lkVal('lkCore'), c: lkVal('lkCategory'), a: lkVal('lkAuthor'), t: Date.now() };
+  if (!e.u){ lkMsg('Paste the link first.'); return; }
+  var arr = lkLoad();
+  if (lkEditIndex >= 0 && lkEditIndex < arr.length){
+    e.d = arr[lkEditIndex].d || e.d;
+    arr[lkEditIndex] = e; lkStore(arr);
+    lkEditIndex = -1; lkSetForm(null); lkEditMode(false);
+    lkRender(); lkMsg('✔ Updated');
+    return;
+  }
+  arr.unshift(e); lkStore(arr);
+  ['lkUrl', 'lkCore', 'lkAuthor'].forEach(function(id){ var el = lkEl(id); if (el) el.value = ''; });
+  lkRender(); lkMsg('✔ Saved');
+}
+function lkDelete(i){
+  var arr = lkLoad();
+  if (i < 0 || i >= arr.length) return;
+  arr.splice(i, 1); lkStore(arr);
+  if (lkEditIndex === i) lkCancelEdit();
+  else if (lkEditIndex > i) lkEditIndex = lkEditIndex - 1;
+  lkRender(); lkMsg('✔ Deleted');
+}
+function lkCopy(){
+  // blank template: labels first, the link goes below
+  var t = '\uD83D\uDD17 LINK \u00B7 ____-__-__\nCore word: \nCategory: \nAuthor: \n';
+  function done(){ lkMsg('✔ Template copied'); }
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ lkCopyFallback(t); done(); }); }
+  else { lkCopyFallback(t); done(); }
+}
+function lkCopyFallback(t){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+(function(){
+  lkRenderCats(''); lkRender();
+  // Prefill from a shared link: ?u=<url>&cw=<core word>&c=<category>&a=<author>
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var pu = q.get('u');
+    if (pu){
+      var cat = q.get('c') || '';
+      if (cat && lkAllCats().indexOf(cat) < 0){
+        var cats = lkLoadCats(); cats.push(cat); lkStoreCats(cats);
+      }
+      lkRenderCats(cat);
+      var map = { lkUrl: pu, lkCore: q.get('cw') || '', lkAuthor: q.get('a') || '' };
+      Object.keys(map).forEach(function(id){ var el = lkEl(id); if (el) el.value = map[id]; });
+      lkMsg('Labeled and ready — tap Save link.');
+    }
+  } catch(e){}
+})();
+</script>
+
+</body>
+</html>
