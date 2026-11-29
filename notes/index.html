@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- NOTES_NOTEPAD_V1 -->
+<title>Notes | 12 Easy Steps</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1B3A6B;--blue2:#244E94;
+  --gold:#C9A84C;--gold2:#E8C97A;--gold3:#FBF0D0;
+  --lb1:#EBF4FD;--lb2:#D6EAFB;--border:#C8DCF0;
+  --white:#FFFFFF;--green:#1A6B3A;--green-bg:#D4F0E1;
+  --text:#1B3A6B;--text2:#4A6FA5;--text3:#7A99C2;
+  --shadow:rgba(27,58,107,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--lb1);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+nav{background:var(--blue);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 14px rgba(27,58,107,.22)}
+.nav-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.diamond{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),var(--gold2));clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);flex-shrink:0}
+.brand-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#fff}
+.nav-links{display:flex;gap:.3rem}
+.nav-link{color:rgba(255,255,255,.6);text-decoration:none;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.38rem .8rem;border-radius:4px;transition:all .2s}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.12)}
+.hero{background:var(--blue);padding:2.6rem 1.5rem 3.4rem;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--lb1);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-emoji{font-size:2.6rem;display:block;margin-bottom:.5rem;line-height:1}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;color:#fff;line-height:1.1}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:rgba(255,255,255,.7);font-size:.9rem;max-width:440px;margin:.5rem auto 0;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.2rem 3rem}
+.card{background:var(--white);border-radius:14px;border:1.5px solid var(--border);box-shadow:0 3px 14px var(--shadow);padding:1.3rem 1.4rem;margin-bottom:1.2rem}
+.f-label{display:block;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin:0 0 .3rem}
+.f-field{margin-bottom:.95rem}
+.f-field input[type="date"],.f-field input[type="text"],.f-field textarea{width:100%;padding:.6rem .7rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:.95rem;color:var(--text);background:#fff}
+.f-field textarea{min-height:64px;resize:vertical;line-height:1.5}
+.f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--blue2)}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.68rem 1.1rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s;border:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue2)}
+.btn-gold{background:var(--gold3);color:var(--gold);border:1.5px solid var(--gold2)}
+.btn-gold:hover{background:#f5e3ae}
+.btn-del{background:#FDECEC;color:#A33;border:1.5px solid #F0B9B9;font-size:.68rem;padding:.45rem .8rem}
+.btn-del:hover{background:#fadede}
+.msg{font-size:.8rem;color:var(--green);font-weight:600;align-self:center}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);text-align:center;margin:1.6rem 0 1rem}
+.entry-text{white-space:pre-wrap;font-size:.92rem;line-height:1.6;color:var(--text);overflow-wrap:anywhere}
+.entry-foot{display:flex;justify-content:flex-end;margin-top:.8rem}
+.empty-note{text-align:center;color:var(--text2);font-size:.88rem;padding:.6rem 0}
+footer{background:var(--blue);padding:1.3rem 1.5rem;text-align:center;border-top:1px solid rgba(201,168,76,.15)}
+footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
+@media(max-width:480px){.nav-links{display:none}.btn{flex:1}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://12easysteps.org/" class="nav-brand">
+    <div class="diamond"></div>
+    <span class="brand-text">12 Easy Steps</span>
+  </a>
+  <div class="nav-links">
+    <a href="https://12easysteps.org/" class="nav-link">Home</a>
+    <a href="https://12easysteps.org/steps/" class="nav-link">Steps Workbook</a>
+    <a href="https://12easysteps.org/report/" class="nav-link">Report Card</a>
+    <a href="https://12easysteps.org/daily-readings/" class="nav-link">Daily Readings</a>
+    <a href="https://12easysteps.org/links/" class="nav-link">Links</a>
+    <a href="https://12easysteps.org/readings/" class="nav-link">Readings</a>
+    <a href="https://12easysteps.org/notes/" class="nav-link active">Notes</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-emoji">📝</span>
+  <h1>Notepad<br><span>Notes &amp; Quotes</span></h1>
+  <p>Jot down notes and quotes — date, subject, and who said it. Entries save on this device.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <div class="f-field">
+      <label class="f-label" for="npDate">Date</label>
+      <input type="date" id="npDate">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="npSubject">Subject</label>
+      <input type="text" id="npSubject" placeholder="Subject…">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="npWho">Who Quoted</label>
+      <input type="text" id="npWho" placeholder="Name…">
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="npQuote">Quote</label>
+      <textarea id="npQuote" placeholder="The quote, word for word…"></textarea>
+    </div>
+    <div class="f-field">
+      <label class="f-label" for="npNotes">Notes</label>
+      <textarea id="npNotes" placeholder="My notes…"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-blue" onclick="npSave()">💾 Save entry</button>
+      <button class="btn btn-gold" onclick="npCopy()">📋 Copy template</button>
+      <span class="msg" id="npMsg"></span>
+    </div>
+  </div>
+
+  <div class="section-label">Saved Entries</div>
+  <div id="npList"></div>
+
+</div>
+
+<footer>
+  <p>12easysteps.org · Recovery Tools · One Day at a Time</p>
+</footer>
+
+<script>
+// NOTES_NOTEPAD_V1: notepad with template — date / subject / who quoted / quote / notes.
+// Static site: entries persist in this browser via localStorage (key below).
+var NP_KEY = 'es12_notepad_entries';
+function npToday(){ var d = new Date(); var m = '' + (d.getMonth() + 1), dd = '' + d.getDate(); if (m.length < 2) m = '0' + m; if (dd.length < 2) dd = '0' + dd; return d.getFullYear() + '-' + m + '-' + dd; }
+function npEl(id){ return document.getElementById(id); }
+function npVal(id){ var el = npEl(id); return el ? String(el.value || '').trim() : ''; }
+function npLoad(){ try { var v = JSON.parse(localStorage.getItem(NP_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function npStore(arr){ try { localStorage.setItem(NP_KEY, JSON.stringify(arr)); } catch(e){} }
+function npFormat(e){
+  var lines = [];
+  lines.push('\uD83D\uDCDD NOTE \u00B7 ' + (e.d || '____-__-__'));
+  lines.push('Subject: ' + (e.s || ''));
+  if (e.w) lines.push('Who quoted: ' + e.w);
+  if (e.q) lines.push('Quote: "' + e.q + '"');
+  if (e.n) lines.push('Notes: ' + e.n);
+  return lines.join('\n');
+}
+function npRender(){
+  var list = npEl('npList'); if (!list) return;
+  list.innerHTML = '';
+  var arr = npLoad();
+  if (!arr.length){
+    var empty = document.createElement('div');
+    empty.className = 'card empty-note';
+    empty.textContent = 'No entries yet. Write one above and tap Save entry.';
+    list.appendChild(empty);
+    return;
+  }
+  arr.forEach(function(e, i){
+    var card = document.createElement('div'); card.className = 'card';
+    var txt = document.createElement('div'); txt.className = 'entry-text'; txt.textContent = npFormat(e);
+    var foot = document.createElement('div'); foot.className = 'entry-foot';
+    var del = document.createElement('button'); del.className = 'btn btn-del'; del.textContent = '🗑 Delete';
+    del.onclick = function(){ npDelete(i); };
+    foot.appendChild(del);
+    card.appendChild(txt); card.appendChild(foot);
+    list.appendChild(card);
+  });
+}
+function npMsg(t){ var m = npEl('npMsg'); if (m) m.textContent = t; }
+function npSave(){
+  var dateEl = npEl('npDate'); if (dateEl && !dateEl.value) dateEl.value = npToday();
+  var e = { d: npVal('npDate'), s: npVal('npSubject'), w: npVal('npWho'), q: npVal('npQuote'), n: npVal('npNotes'), t: Date.now() };
+  if (!e.s && !e.w && !e.q && !e.n){ npMsg('Write something first.'); return; }
+  var arr = npLoad(); arr.unshift(e); npStore(arr);
+  ['npSubject', 'npWho', 'npQuote', 'npNotes'].forEach(function(id){ var el = npEl(id); if (el) el.value = ''; });
+  npRender(); npMsg('✔ Saved');
+}
+function npDelete(i){
+  var arr = npLoad();
+  if (i < 0 || i >= arr.length) return;
+  arr.splice(i, 1); npStore(arr);
+  npRender(); npMsg('✔ Deleted');
+}
+function npCopy(){
+  // blank template keeps every labeled line:
+  var t = '\uD83D\uDCDD NOTE \u00B7 ____-__-__\nSubject: \nWho quoted: \nQuote: ""\nNotes: ';
+  function done(){ npMsg('✔ Template copied'); }
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ npCopyFallback(t); done(); }); }
+  else { npCopyFallback(t); done(); }
+}
+function npCopyFallback(t){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+(function(){ var d = npEl('npDate'); if (d && !d.value) d.value = npToday(); npRender(); })();
+</script>
+
+</body>
+</html>
