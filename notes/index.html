@@ -102,6 +102,10 @@ footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
       <input type="text" id="npWho" placeholder="Name…">
     </div>
     <div class="f-field">
+      <label class="f-label" for="npCore">Core Word</label>
+      <input type="text" id="npCore" placeholder="The word at the center of this note…">
+    </div>
+    <div class="f-field">
       <label class="f-label" for="npQuote">Quote</label>
       <textarea id="npQuote" placeholder="The quote, word for word…"></textarea>
     </div>
@@ -140,6 +144,7 @@ function npFormat(e){
   lines.push('\uD83D\uDCDD NOTE \u00B7 ' + (e.d || '____-__-__'));
   lines.push('Subject: ' + (e.s || ''));
   if (e.w) lines.push('Who quoted: ' + e.w);
+  if (e.cw) lines.push('Core word: ' + e.cw);
   if (e.q) lines.push('Quote: "' + e.q + '"');
   if (e.n) lines.push('Notes: ' + e.n);
   return lines.join('\n');
@@ -172,7 +177,7 @@ function npMsg(t){ var m = npEl('npMsg'); if (m) m.textContent = t; }
 var npEditIndex = -1;
 function npSetForm(e){
   var d = npEl('npDate'); if (d) d.value = e ? (e.d || '') : npToday();
-  var map = { npSubject: 's', npWho: 'w', npQuote: 'q', npNotes: 'n' };
+  var map = { npSubject: 's', npWho: 'w', npCore: 'cw', npQuote: 'q', npNotes: 'n' };
   Object.keys(map).forEach(function(id){ var el = npEl(id); if (el) el.value = e ? (e[map[id]] || '') : ''; });
 }
 function npEditMode(on){
@@ -196,8 +201,8 @@ function npCancelEdit(){
 }
 function npSave(){
   var dateEl = npEl('npDate'); if (dateEl && !dateEl.value) dateEl.value = npToday();
-  var e = { d: npVal('npDate'), s: npVal('npSubject'), w: npVal('npWho'), q: npVal('npQuote'), n: npVal('npNotes'), t: Date.now() };
-  if (!e.s && !e.w && !e.q && !e.n){ npMsg('Write something first.'); return; }
+  var e = { d: npVal('npDate'), s: npVal('npSubject'), w: npVal('npWho'), cw: npVal('npCore'), q: npVal('npQuote'), n: npVal('npNotes'), t: Date.now() };
+  if (!e.s && !e.w && !e.cw && !e.q && !e.n){ npMsg('Write something first.'); return; }
   var arr = npLoad();
   if (npEditIndex >= 0 && npEditIndex < arr.length){
     arr[npEditIndex] = e; npStore(arr);
@@ -206,7 +211,7 @@ function npSave(){
     return;
   }
   arr.unshift(e); npStore(arr);
-  ['npSubject', 'npWho', 'npQuote', 'npNotes'].forEach(function(id){ var el = npEl(id); if (el) el.value = ''; });
+  ['npSubject', 'npWho', 'npCore', 'npQuote', 'npNotes'].forEach(function(id){ var el = npEl(id); if (el) el.value = ''; });
   npRender(); npMsg('✔ Saved');
 }
 function npDelete(i){
@@ -219,7 +224,7 @@ function npDelete(i){
 }
 function npCopy(){
   // blank template keeps every labeled line:
-  var t = '\uD83D\uDCDD NOTE \u00B7 ____-__-__\nSubject: \nWho quoted: \nQuote: ""\nNotes: ';
+  var t = '\uD83D\uDCDD NOTE \u00B7 ____-__-__\nSubject: \nWho quoted: \nCore word: \nQuote: ""\nNotes: ';
   function done(){ npMsg('✔ Template copied'); }
   if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ npCopyFallback(t); done(); }); }
   else { npCopyFallback(t); done(); }
