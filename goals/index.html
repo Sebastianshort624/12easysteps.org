@@ -40,6 +40,28 @@ nav{background:var(--blue);padding:1rem 1.5rem;display:flex;align-items:center;j
 .map-card{padding:1rem;text-align:center}
 .map-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:700;color:var(--blue);margin:.2rem 0 .8rem}
 .map-img{width:100%;height:auto;display:block;border-radius:10px}
+/* GOALS_COLLAGE_V2: real-photo collage, clickable cells */
+.collage{display:grid;gap:.45rem;grid-template-columns:repeat(4,1fr);grid-template-areas:"kids wife sister dad" "mom center center fil" "mil center center ext" "friends recovery future past" "present chest abs motto"}
+.cell{position:relative;border:1.5px solid var(--gold2);border-radius:10px;overflow:hidden;padding:0;cursor:pointer;background:linear-gradient(150deg,var(--blue),var(--blue2));min-height:86px;font-family:'Outfit',sans-serif;display:block;width:100%}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cell .cell-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,58,107,0) 40%,rgba(27,58,107,.82) 100%)}
+.cell .cell-label{position:absolute;left:0;right:0;bottom:0;padding:.35rem .4rem;text-align:center;color:#fff}
+.cell .cell-name{display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;line-height:1.15}
+.cell .cell-sub{display:block;font-size:.56rem;font-weight:400;color:var(--gold3);line-height:1.25;margin-top:.1rem}
+.cell.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.5rem .35rem}
+.cell .cell-initial{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--gold2);line-height:1}
+.cell.tile .cell-name{color:#fff;font-size:.72rem;font-weight:700;text-align:center;line-height:1.15}
+.cell.tile .cell-sub{color:var(--gold3);font-size:.56rem;text-align:center;line-height:1.25}
+.cell-center{grid-area:center;min-height:180px;border-color:var(--gold)}
+.cell-center .cell-name{font-size:1.05rem}
+.cell-center .cell-sub{font-size:.66rem}
+.cell-motto{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem .35rem;background:var(--gold3);border:1.5px solid var(--gold2);border-radius:10px}
+.cell-motto .cell-name{color:var(--blue);font-size:.7rem;font-weight:700;text-align:center;line-height:1.3}
+.abs-modal{position:fixed;inset:0;background:rgba(27,42,74,.62);z-index:60;align-items:center;justify-content:center;padding:1.2rem}
+.abs-modal-box{background:var(--white);border-radius:14px;border:1.5px solid var(--gold2);box-shadow:0 10px 34px rgba(27,58,107,.3);padding:1.3rem 1.4rem;max-width:340px;width:100%;text-align:center}
+.abs-modal-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--blue);margin-bottom:1rem}
+.abs-opt{display:flex;width:100%;margin-bottom:.55rem}
+@media(max-width:560px){.collage{grid-template-columns:repeat(2,1fr);grid-template-areas:"kids wife" "sister dad" "center center" "mom fil" "mil ext" "friends recovery" "future past" "present chest" "abs motto"}.cell{min-height:96px}.cell-center{min-height:210px}}
 .f-label{display:block;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin:0 0 .3rem}
 .f-field{margin-bottom:.95rem}
 .f-field input[type="date"],.f-field input[type="text"],.f-field input[type="number"],.f-field textarea,.f-field select{width:100%;padding:.6rem .7rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:.95rem;color:var(--text);background:#fff}
@@ -106,10 +128,83 @@ footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
 
   <div class="card map-card">
     <div class="map-title">My Life · My People · My Purpose</div>
-    <img class="map-img" src="/goals/body-map.webp" alt="A human body surrounded by the people and activities that matter: kids, family, extended family, friends, future planning, interpreting the past, executing the present, recovery.">
+    <!-- GOALS_COLLAGE_V2: real photos of Sebastian and his people. Tap any cell to start a goal in that category. -->
+    <div class="collage">
+      <button type="button" class="cell" style="grid-area:kids" onclick="glGoToCategory('Kids')">
+        <img src="/goals/photos/kids.jpg" alt="Sebastian's daughter Everly">
+        <span class="cell-shade"></span>
+        <span class="cell-label"><span class="cell-name">My Kids</span><span class="cell-sub">Joshua · Everly 🌸 · Sofi · Angie · Dominic</span></span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:wife" onclick="glGoToCategory('Marriage')">
+        <span class="cell-initial">V</span><span class="cell-name">My Wife</span><span class="cell-sub">Vanessa</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:sister" onclick="glGoToCategory('Family')">
+        <span class="cell-initial">S</span><span class="cell-name">My Sister</span><span class="cell-sub">Serena</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:dad" onclick="glGoToCategory('Family')">
+        <span class="cell-initial">D</span><span class="cell-name">Dad</span><span class="cell-sub">Dennis Shortt</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:mom" onclick="glGoToCategory('Family')">
+        <span class="cell-initial">S</span><span class="cell-name">Mom</span><span class="cell-sub">Silvia</span>
+      </button>
+      <div class="cell cell-center">
+        <img src="/goals/photos/sebastian.jpg" alt="Sebastian with his daughter Everly">
+        <span class="cell-shade"></span>
+        <span class="cell-label"><span class="cell-name">Sebastian</span><span class="cell-sub">The man in the middle</span></span>
+      </div>
+      <button type="button" class="cell tile" style="grid-area:fil" onclick="glGoToCategory('Family')">
+        <span class="cell-initial">E</span><span class="cell-name">Father-in-law</span><span class="cell-sub">Eugene Amador</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:mil" onclick="glGoToCategory('Family')">
+        <span class="cell-initial">M</span><span class="cell-name">Mother-in-law</span><span class="cell-sub">&nbsp;</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:ext" onclick="glGoToCategory('Family')">
+        <span class="cell-initial">F</span><span class="cell-name">Extended Family</span><span class="cell-sub">Joe · Al · Cathy · Nano · Mauricio</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:friends" onclick="glGoToCategory('Friends')">
+        <span class="cell-initial">F</span><span class="cell-name">Friends</span><span class="cell-sub">&nbsp;</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:recovery" onclick="glGoToCategory('Recovery')">
+        <span class="cell-initial">R</span><span class="cell-name">Recovery</span><span class="cell-sub">&nbsp;</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:future" onclick="glGoToCategory('Future Planning')">
+        <span class="cell-initial">F</span><span class="cell-name">Future Planning</span><span class="cell-sub">&nbsp;</span>
+      </button>
+      <button type="button" class="cell tile" style="grid-area:past" onclick="glGoToCategory('Interpreting the Past')">
+        <span class="cell-initial">P</span><span class="cell-name">Interpreting the Past</span><span class="cell-sub">&nbsp;</span>
+      </button>
+      <button type="button" class="cell" style="grid-area:present" onclick="glGoToCategory('Executing the Present')">
+        <img src="/goals/photos/present.jpg" alt="Sebastian, executing the present">
+        <span class="cell-shade"></span>
+        <span class="cell-label"><span class="cell-name">Executing the Present</span></span>
+      </button>
+      <button type="button" class="cell" style="grid-area:chest" onclick="glGoToCategory('Body / Chest')">
+        <img src="/goals/photos/chest.jpg" alt="Sebastian — chest">
+        <span class="cell-shade"></span>
+        <span class="cell-label"><span class="cell-name">Chest</span></span>
+      </button>
+      <button type="button" class="cell" style="grid-area:abs" onclick="glAbsOpen()">
+        <img src="/goals/photos/abs.jpg" alt="Sebastian — abs">
+        <span class="cell-shade"></span>
+        <span class="cell-label"><span class="cell-name">Abs</span><span class="cell-sub">Tap: upper · mid · lower</span></span>
+      </button>
+      <div class="cell-motto" style="grid-area:motto">
+        <span class="cell-name">My Life ·<br>My People ·<br>My Purpose</span>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
+  <div id="glAbsModal" class="abs-modal" style="display:none" onclick="if(event.target===this)glAbsClose()">
+    <div class="abs-modal-box">
+      <div class="abs-modal-title">Abs — pick the area</div>
+      <button type="button" class="btn btn-blue abs-opt" onclick="glAbsPick('Body / Abs — Upper')">Upper Abs</button>
+      <button type="button" class="btn btn-blue abs-opt" onclick="glAbsPick('Body / Abs — Mid')">Mid Abs</button>
+      <button type="button" class="btn btn-blue abs-opt" onclick="glAbsPick('Body / Abs — Lower')">Lower Abs</button>
+      <button type="button" class="btn btn-line abs-opt" onclick="glAbsClose()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="card" id="glFormCard">
     <div class="f-field">
       <label class="f-label" for="glCategory">Category</label>
       <div class="cat-row">
@@ -185,7 +280,7 @@ footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
 // Static site: goals and custom categories persist in this browser via localStorage (keys below).
 var GL_KEY = 'es12_goals_entries';
 var GL_CAT_KEY = 'es12_goals_categories';
-var GL_PRESETS = ['Body / Chest','Body / Abs','Body / General Fitness','Recovery','Family','Kids','Marriage','Friends','Finances','Work','Spiritual','Future Planning','Interpreting the Past','Executing the Present'];
+var GL_PRESETS = ['Body / Chest','Body / Abs','Body / Abs — Upper','Body / Abs — Mid','Body / Abs — Lower','Body / General Fitness','Recovery','Family','Kids','Marriage','Friends','Finances','Work','Spiritual','Future Planning','Interpreting the Past','Executing the Present'];
 function glToday(){ var d = new Date(); var m = '' + (d.getMonth() + 1), dd = '' + d.getDate(); if (m.length < 2) m = '0' + m; if (dd.length < 2) dd = '0' + dd; return d.getFullYear() + '-' + m + '-' + dd; }
 function glEl(id){ return document.getElementById(id); }
 function glVal(id){ var el = glEl(id); return el ? String(el.value || '').trim() : ''; }
@@ -322,6 +417,17 @@ function glCopyFallback(t){
   try { document.execCommand('copy'); } catch(e){}
   document.body.removeChild(ta);
 }
+// GOALS_COLLAGE_V2: collage cell taps preset the category and jump to the form.
+function glGoToCategory(cat, focusGoal){
+  glRenderCats(cat);
+  var card = glEl('glFormCard');
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  glMsg(cat ? ('Category set: ' + cat + ' — now write the goal.') : '');
+  if (focusGoal){ var g = glEl('glGoal'); if (g) setTimeout(function(){ try { g.focus(); } catch(e){} }, 350); }
+}
+function glAbsOpen(){ var m = glEl('glAbsModal'); if (m) m.style.display = 'flex'; }
+function glAbsClose(){ var m = glEl('glAbsModal'); if (m) m.style.display = 'none'; }
+function glAbsPick(sub){ glAbsClose(); glGoToCategory(sub, true); }
 (function(){ glRenderCats(''); glRender(); })();
 </script>
 
