@@ -67,7 +67,9 @@ nav{background:var(--blue);padding:1rem 1.5rem;display:flex;align-items:center;j
 .msg{font-size:.8rem;color:var(--green);font-weight:600;align-self:center}
 .section-label{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);text-align:center;margin:1.6rem 0 1rem}
 .entry-text{white-space:pre-wrap;font-size:.92rem;line-height:1.6;color:var(--text);overflow-wrap:anywhere}
-.entry-foot{display:flex;justify-content:flex-end;margin-top:.8rem}
+.entry-foot{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.8rem}
+.btn-edit{background:var(--gold3);color:var(--gold);border:1.5px solid var(--gold2);font-size:.68rem;padding:.45rem .8rem}
+.btn-edit:hover{background:#f5e3ae}
 .empty-note{text-align:center;color:var(--text2);font-size:.88rem;padding:.6rem 0}
 footer{background:var(--blue);padding:1.3rem 1.5rem;text-align:center;border-top:1px solid rgba(201,168,76,.15)}
 footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
@@ -119,6 +121,10 @@ footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
       </div>
     </div>
     <div class="f-field">
+      <label class="f-label" for="glCore">Core Word</label>
+      <input type="text" id="glCore" placeholder="The word at the center of this goal…">
+    </div>
+    <div class="f-field">
       <label class="f-label" for="glGoal">Goal</label>
       <input type="text" id="glGoal" placeholder="The goal…">
     </div>
@@ -156,7 +162,8 @@ footer p{font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:.06em}
       </div>
     </div>
     <div class="btn-row">
-      <button class="btn btn-blue" onclick="glSave()">💾 Save goal</button>
+      <button class="btn btn-blue" id="glSaveBtn" onclick="glSave()">💾 Save goal</button>
+      <button class="btn btn-gold" id="glCancelBtn" onclick="glCancelEdit()" style="display:none">✖ Cancel edit</button>
       <button class="btn btn-gold" onclick="glCopy()">📋 Copy template</button>
       <span class="msg" id="glMsg"></span>
     </div>
@@ -218,6 +225,7 @@ function glFormat(e){
   var lines = [];
   lines.push('\uD83C\uDFAF GOAL \u00B7 ' + (e.d || '____-__-__'));
   lines.push('Category: ' + (e.c || ''));
+  if (e.cw) lines.push('Core word: ' + e.cw);
   lines.push('Goal: ' + (e.g || ''));
   if (e.desc) lines.push('Description: ' + e.desc);
   if (e.tgt || e.by) lines.push('Target: ' + (e.tgt || '') + (e.by ? ' by ' + e.by : ''));
@@ -239,19 +247,55 @@ function glRender(){
     var card = document.createElement('div'); card.className = 'card';
     var txt = document.createElement('div'); txt.className = 'entry-text'; txt.textContent = glFormat(e);
     var foot = document.createElement('div'); foot.className = 'entry-foot';
+    var ed = document.createElement('button'); ed.className = 'btn btn-edit'; ed.textContent = '✏️ Edit';
+    ed.onclick = function(){ glEdit(i); };
     var del = document.createElement('button'); del.className = 'btn btn-del'; del.textContent = '🗑 Delete';
     del.onclick = function(){ glDelete(i); };
-    foot.appendChild(del);
+    foot.appendChild(ed); foot.appendChild(del);
     card.appendChild(txt); card.appendChild(foot);
     list.appendChild(card);
   });
 }
 function glMsg(t){ var m = glEl('glMsg'); if (m) m.textContent = t; }
+var glEditIndex = -1;
+function glSetForm(e){
+  glRenderCats(e ? (e.c || '') : '');
+  var map = { glCore: 'cw', glGoal: 'g', glDesc: 'desc', glTarget: 'tgt', glByDate: 'by', glAmount: 'amt', glUnit: 'unit' };
+  Object.keys(map).forEach(function(id){ var el = glEl(id); if (el) el.value = e ? (e[map[id]] || '') : ''; });
+  var per = glEl('glPer'); if (per) per.value = e ? (e.per || 'week') : 'week';
+}
+function glEditMode(on){
+  var sb = glEl('glSaveBtn'); if (sb) sb.textContent = on ? '💾 Update goal' : '💾 Save goal';
+  var cb = glEl('glCancelBtn'); if (cb) cb.style.display = on ? '' : 'none';
+}
+function glEdit(i){
+  var arr = glLoad();
+  if (i < 0 || i >= arr.length) return;
+  glEditIndex = i;
+  glSetForm(arr[i]);
+  glEditMode(true);
+  glMsg('Editing — change it above, then tap Update goal.');
+  window.scrollTo(0, 0);
+}
+function glCancelEdit(){
+  glEditIndex = -1;
+  glSetForm(null);
+  glEditMode(false);
+  glMsg('');
+}
 function glSave(){
-  var e = { d: glToday(), c: glVal('glCategory'), g: glVal('glGoal'), desc: glVal('glDesc'), tgt: glVal('glTarget'), by: glVal('glByDate'), amt: glVal('glAmount'), unit: glVal('glUnit'), per: glVal('glPer') || 'week', t: Date.now() };
+  var e = { d: glToday(), c: glVal('glCategory'), cw: glVal('glCore'), g: glVal('glGoal'), desc: glVal('glDesc'), tgt: glVal('glTarget'), by: glVal('glByDate'), amt: glVal('glAmount'), unit: glVal('glUnit'), per: glVal('glPer') || 'week', t: Date.now() };
   if (!e.g && !e.desc && !e.tgt){ glMsg('Write the goal first.'); return; }
-  var arr = glLoad(); arr.unshift(e); glStore(arr);
-  ['glGoal', 'glDesc', 'glTarget', 'glAmount', 'glUnit'].forEach(function(id){ var el = glEl(id); if (el) el.value = ''; });
+  var arr = glLoad();
+  if (glEditIndex >= 0 && glEditIndex < arr.length){
+    e.d = arr[glEditIndex].d || e.d;
+    arr[glEditIndex] = e; glStore(arr);
+    glEditIndex = -1; glSetForm(null); glEditMode(false);
+    glRender(); glMsg('✔ Updated');
+    return;
+  }
+  arr.unshift(e); glStore(arr);
+  ['glGoal', 'glDesc', 'glTarget', 'glAmount', 'glUnit', 'glCore'].forEach(function(id){ var el = glEl(id); if (el) el.value = ''; });
   var bd = glEl('glByDate'); if (bd) bd.value = '';
   glRender(); glMsg('✔ Saved');
 }
@@ -259,11 +303,13 @@ function glDelete(i){
   var arr = glLoad();
   if (i < 0 || i >= arr.length) return;
   arr.splice(i, 1); glStore(arr);
+  if (glEditIndex === i) glCancelEdit();
+  else if (glEditIndex > i) glEditIndex = glEditIndex - 1;
   glRender(); glMsg('✔ Deleted');
 }
 function glCopy(){
   // blank template keeps every labeled line:
-  var t = '\uD83C\uDFAF GOAL \u00B7 ____-__-__\nCategory: \nGoal: \nDescription: \nTarget:  by \nProcess:   per ';
+  var t = '\uD83C\uDFAF GOAL \u00B7 ____-__-__\nCategory: \nCore word: \nGoal: \nDescription: \nTarget:  by \nProcess:   per ';
   function done(){ glMsg('✔ Template copied'); }
   if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ glCopyFallback(t); done(); }); }
   else { glCopyFallback(t); done(); }
