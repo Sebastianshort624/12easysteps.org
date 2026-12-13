@@ -83,6 +83,51 @@ body{font-family:"Inter",sans-serif;font-size:14px;background:var(--bg);color:#1
 </style>
 </head>
 <body>
+<!-- SITE_MENU_V1 -->
+<style>
+.esm-btn{position:fixed;top:12px;right:12px;z-index:99999;background:#0D7377;color:#fff;border:none;border-radius:999px;padding:10px 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(27,42,65,.25)}
+.esm-btn:hover{background:#0a5c5f}
+.esm-panel{position:fixed;top:58px;right:12px;z-index:99999;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 74px);overflow-y:auto;background:#FAFAF7;border:1px solid #d8d5cc;border-radius:14px;box-shadow:0 10px 34px rgba(27,42,65,.28);padding:12px 14px 14px;font-family:Inter,system-ui,sans-serif;display:none}
+.esm-panel.open{display:block}
+.esm-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0D7377;margin:12px 2px 5px}
+.esm-head:first-child{margin-top:2px}
+.esm-link{display:block;padding:8px 10px;border-radius:8px;color:#1B2A41;text-decoration:none;font-size:15px}
+.esm-link:hover{background:#e7f0f0}
+.esm-link.esm-current{background:#0D7377;color:#fff;font-weight:700}
+.esm-steps{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.esm-step{font-size:14px;padding:7px 10px}
+@media print{.esm-btn,.esm-panel{display:none!important}}
+</style>
+<button class="esm-btn" id="esmBtn" aria-haspopup="true" aria-expanded="false" onclick="esmToggle(event)">&#9776; Menu</button>
+<nav class="esm-panel" id="esmPanel" aria-label="Site menu">
+<div class="esm-head">12 Easy Steps</div>
+<a class="esm-link" href="/">Home</a>
+<a class="esm-link" href="/steps/">The Twelve Steps</a>
+<div class="esm-steps"><a class="esm-link esm-step" href="/steps/#step-1">Step One</a><a class="esm-link esm-step" href="/steps/#step-2">Step Two</a><a class="esm-link esm-step" href="/steps/#step-3">Step Three</a><a class="esm-link esm-step" href="/steps/#step-4">Step Four</a><a class="esm-link esm-step" href="/steps/#step-5">Step Five</a><a class="esm-link esm-step" href="/steps/#step-6">Step Six</a><a class="esm-link esm-step" href="/steps/#step-7">Step Seven</a><a class="esm-link esm-step" href="/steps/#step-8">Step Eight</a><a class="esm-link esm-step" href="/steps/#step-9">Step Nine</a><a class="esm-link esm-step" href="/steps/#step-10">Step Ten</a><a class="esm-link esm-step" href="/steps/#step-11">Step Eleven</a><a class="esm-link esm-step" href="/steps/#step-12">Step Twelve</a></div>
+<div class="esm-head">Daily Tools</div>
+<a class="esm-link" href="/2way-prayer/">2-Way Prayer</a>
+<a class="esm-link" href="/upon-awakening/">Upon Awakening</a>
+<a class="esm-link" href="/daily-readings/">Daily Readings</a>
+<a class="esm-link" href="/readings/">Readings</a>
+<a class="esm-link" href="/report/">Report Card</a>
+<div class="esm-head">My Pages</div>
+<a class="esm-link" href="/goals/">Goals</a>
+<a class="esm-link" href="/notes/">Notepad</a>
+<a class="esm-link" href="/links/">Links</a>
+<a class="esm-link" href="/my-links/">My Links</a>
+<a class="esm-link" href="/helpful-links/">Helpful Links</a>
+<a class="esm-link" href="/safe/">Colombia Safety Plan</a>
+</nav>
+<script>
+function esmToggle(e){if(e)e.stopPropagation();var p=document.getElementById('esmPanel');var open=p.classList.toggle('open');document.getElementById('esmBtn').setAttribute('aria-expanded',open);}
+(function(){var p=document.getElementById('esmPanel');if(!p)return;
+document.addEventListener('click',function(e){if(p.classList.contains('open')&&!p.contains(e.target))p.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')p.classList.remove('open');});
+p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){p.classList.remove('open');});
+var u=new URL(a.href);if(u.pathname===location.pathname&&(!u.hash||u.hash===location.hash)){a.classList.add('esm-current');a.setAttribute('aria-current','page');}});})();
+</script>
+<!-- /SITE_MENU_V1 -->
+
 
 <div class="header">
   <div style="font-size:20px;margin-bottom:4px">🇨🇴</div>
